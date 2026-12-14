@@ -2,18 +2,42 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Невзначевский — фотограф в Старой Руссе | Фотосессия за 3 000 ₽</title>
   <meta name="description" content="Фотограф Невзначевский в Старой Руссе: живые истории, портреты, семейные и свадебные съёмки. Фотосессия — 3 000 ₽. Написать в Telegram или MAX.">
   <meta name="theme-color" content="#14110e">
   <meta name="format-detection" content="telephone=no">
 
-  <script>
-    // КОНТАКТЫ: заполните только эти три строки, затем сохраните файл и обновите страницу.
-    // Все кнопки и номер в подвале обновляются из этих значений автоматически.
-    const TELEGRAM_URL = "https://t.me/Taponimix"; // Полная ссылка https://t.me/ваш_ник или @ваш_ник.
-    const MAX_URL = "https://max.ru/u/21616666"; // Скопируйте ссылку на профиль из MAX, вида https://max.ru/u/...
-    const PHONE_NUMBER = "+79517217011"; // Ваш номер с кодом страны; формат: +7 (999) 123-45-67.
+  <!-- Микроразметка для поисковиков: имя, телефон, ссылки на мессенджеры -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Фотограф Невзначевский",
+    "description": "Фотограф Невзначевский в Старой Руссе: индивидуальные, семейные, свадебные съёмки и love story. Фотосессия — 3 000 ₽.",
+    "telephone": "+7-951-721-70-11",
+    "priceRange": "от 3 000 ₽",
+    "areaServed": [
+      { "@type": "City", "name": "Старая Русса" },
+      { "@type": "AdministrativeArea", "name": "Новгородская область" }
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Старая Русса",
+      "addressRegion": "Новгородская область",
+      "addressCountry": "RU"
+    },
+    "sameAs": [
+      "https://t.me/Taponimix",
+      "https://web.max.ru/21616666"
+    ],
+    "makesOffer": {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": "Фотосессия" },
+      "price": "3000",
+      "priceCurrency": "RUB"
+    }
+  }
   </script>
 
   <meta property="og:type" content="website">
@@ -30,7 +54,6 @@
   <link rel="preconnect" href="https://images.pexels.com">
   <link rel="preload" as="image" href="https://images.pexels.com/photos/15865452/pexels-photo-15865452.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
   <style>
     /* =========================================================
@@ -67,7 +90,6 @@
       -webkit-text-size-adjust:100%;
     }
     html.is-locked, html.is-locked body{overflow:hidden}
-    html.is-locked body{position:fixed;top:var(--scroll-top,0px);left:0;right:0;width:100%}
     body{
       margin:0;
       background:var(--ink);
@@ -86,8 +108,6 @@
     img{height:auto}
     a{color:inherit;text-decoration:none}
     button{font:inherit;color:inherit}
-    a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
     h1,h2,h3,h4,p,figure,blockquote,figcaption,ul,ol{margin:0}
     ul,ol{padding:0;list-style:none}
     svg.sprite{position:absolute;width:0;height:0;overflow:hidden}
@@ -97,8 +117,7 @@
       width:100%;
       max-width:var(--maxw);
       margin-inline:auto;
-      padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
-      padding-right:max(var(--gutter),env(safe-area-inset-right,0px));
+      padding-inline:var(--gutter);
     }
     .section{padding-block:clamp(78px,10.5vw,152px);position:relative}
     .section--cream{background:var(--cream);color:var(--ink)}
@@ -148,8 +167,6 @@
       justify-content:center;
       gap:11px;
       min-height:52px;
-      min-width:0;
-      max-width:100%;
       padding:15px 26px;
       border:1px solid transparent;
       border-radius:999px;
@@ -314,7 +331,6 @@
       display:inline-flex;
       align-items:center;
       gap:8px;
-      min-height:44px;
       font:600 9.5px/1 var(--sans);
       letter-spacing:.16em;
       text-transform:uppercase;
@@ -324,6 +340,29 @@
     }
     .head__soc .ico{width:15px;height:15px}
     .head__soc:hover{color:var(--terra-l)}
+
+    .head__phone{
+      display:none;
+      align-items:center;
+      gap:9px;
+      padding:10px 17px;
+      border:1px solid rgba(242,236,227,.3);
+      border-radius:999px;
+      font:600 9.5px/1 var(--sans);
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--cream);
+      white-space:nowrap;
+      transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+    }
+    .head__phone .ico{width:14px;height:14px}
+    .head__phone:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+    .head__phone:focus-visible{outline:2px solid var(--terra-l);outline-offset:4px}
+    @media (min-width:1300px){
+      .head__phone{display:inline-flex}
+    }
+
+    .is-pending{cursor:not-allowed}
 
     .burger{
       display:none;
@@ -432,22 +471,7 @@
       line-height:1.76;
       color:rgba(242,236,227,.82);
     }
-    .hero__actions{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      flex-shrink:0;
-      width:min(480px,100%);
-      gap:10px;
-    }
-    .hero__actions [data-contact="phone"]{
-      grid-column:1 / -1;
-      min-height:44px;
-      background:transparent;
-      border-color:transparent;
-      backdrop-filter:none;
-      -webkit-backdrop-filter:none;
-    }
-    .hero__actions [data-contact="phone"]:hover{background:rgba(242,236,227,.08)}
+    .hero__actions{display:flex;flex-wrap:wrap;gap:12px}
     .hero__foot{
       display:flex;
       align-items:center;
@@ -1318,7 +1342,6 @@
     .footer__link:first-of-type{border-top:1px solid rgba(242,236,227,.12)}
     .footer__link:hover{color:var(--terra-l);border-color:var(--terra-l)}
     .footer__link .ico{width:18px;height:18px}
-    .footer__phone{min-width:0;font-weight:400;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
     .footer__link span{
       margin-left:auto;
       padding-left:14px;
@@ -1401,7 +1424,6 @@
     .dock__btn:hover{transform:translateY(-3px)}
     .dock__btn .ico{width:20px;height:20px}
     .dock__btn--max{background:var(--terra);border-color:transparent;color:#fff8f1}
-    .dock__btn--phone{background:var(--cream);border-color:var(--cream);color:var(--ink)}
     .dock__btn:focus-visible{outline:2px solid var(--terra-l);outline-offset:4px}
     .dock__label{
       position:absolute;
@@ -1543,10 +1565,9 @@
       left:50%;
       bottom:clamp(24px,4vh,40px);
       z-index:700;
-      width:max-content;
-      max-width:min(calc(100vw - 32px),480px);
+      max-width:min(92vw,480px);
       padding:14px 22px;
-      border-radius:18px;
+      border-radius:999px;
       background:var(--cream);
       color:var(--ink);
       box-shadow:0 20px 50px rgba(0,0,0,.35);
@@ -1570,12 +1591,10 @@
       .head__soc{letter-spacing:.13em}
     }
 
-    @media (max-width:1180px){
+    @media (max-width:960px){
       .nav,.head__actions{display:none}
       .burger{display:block}
-      .head__in{padding-top:calc(15px + env(safe-area-inset-top,0px));padding-bottom:15px}
-      .head.is-scrolled .head__in{padding-top:calc(13px + env(safe-area-inset-top,0px));padding-bottom:13px}
-      html{scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+      .head__in{padding-block:15px}
 
       .menu{
         position:fixed;
@@ -1585,9 +1604,7 @@
         flex-direction:column;
         justify-content:space-between;
         gap:36px;
-        padding:calc(clamp(104px,17vh,138px) + env(safe-area-inset-top,0px)) var(--gutter) calc(28px + env(safe-area-inset-bottom));
-        padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
-        padding-right:max(var(--gutter),env(safe-area-inset-right,0px));
+        padding:clamp(104px,17vh,138px) var(--gutter) calc(28px + env(safe-area-inset-bottom));
         overflow-y:auto;
         overscroll-behavior:contain;
         color:var(--cream);
@@ -1626,13 +1643,10 @@
         right:0;
         bottom:0;
         z-index:80;
-        display:grid;
-        grid-template-columns:repeat(3,minmax(0,1fr));
+        display:flex;
         gap:8px;
-        padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
-        padding-left:max(12px,env(safe-area-inset-left,0px));
-        padding-right:max(12px,env(safe-area-inset-right,0px));
-        background:rgba(15,13,11,.94);
+        padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+        background:rgba(15,13,11,.95);
         border-top:1px solid rgba(242,236,227,.12);
         -webkit-backdrop-filter:blur(16px);
         backdrop-filter:blur(16px);
@@ -1641,37 +1655,37 @@
         transition:transform .5s var(--ease),visibility .5s;
       }
       .mobile-bar.is-visible{visibility:visible;transform:none}
-      .mobile-bar a{
+      .mobile-bar__btn{
+        flex:1 1 0;
+        min-width:0;
         display:flex;
         flex-direction:column;
         align-items:center;
         justify-content:center;
-        gap:5px;
-        min-width:0;
+        gap:6px;
         min-height:56px;
-        padding:8px 4px;
+        padding:9px 6px;
         border:1px solid transparent;
-        border-radius:14px;
-        font:600 11px/1.2 var(--sans);
-        letter-spacing:.02em;
+        border-radius:16px;
+        font:600 9px/1.15 var(--sans);
+        letter-spacing:.13em;
+        text-transform:uppercase;
         text-align:center;
         white-space:nowrap;
-        transition:transform .2s var(--ease),background-color .2s var(--ease);
+        transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
+        -webkit-tap-highlight-color:transparent;
       }
-      .mobile-bar a:active{transform:scale(.96)}
-      .mobile-bar a:focus-visible{outline:2px solid var(--terra-l);outline-offset:3px}
-      .mobile-bar .ico{width:20px;height:20px}
+      .mobile-bar__btn .ico{width:19px;height:19px}
+      .mobile-bar__btn:active{transform:scale(.97)}
+      .mobile-bar__btn:focus-visible{outline:2px solid var(--terra-l);outline-offset:3px}
+      .mobile-bar__phone{background:rgba(242,236,227,.07);border-color:rgba(242,236,227,.26);color:var(--cream)}
       .mobile-bar__tg{background:var(--cream);color:var(--ink)}
       .mobile-bar__max{background:var(--terra);color:#fff8f1}
-      .mobile-bar .mobile-bar__phone{background:rgba(242,236,227,.06);border-color:rgba(242,236,227,.3);color:var(--cream)}
-      html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-      body{padding-bottom:calc(77px + env(safe-area-inset-bottom,0px))}
-      .toast{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+      body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+      .toast{bottom:calc(98px + env(safe-area-inset-bottom))}
     }
 
     @media (max-width:900px){
-      .hero__bottom{flex-direction:column;align-items:flex-start;gap:24px}
-      .hero__lead{max-width:480px}
       .about__grid{grid-template-columns:minmax(0,1fr);row-gap:48px}
       .about__visual{width:100%;max-width:580px;margin-left:auto}
       .sec-head,.works__head{grid-template-columns:minmax(0,1fr);row-gap:20px}
@@ -1713,8 +1727,8 @@
     }
 
     @media (max-width:720px){
-      .lightbox{padding:70px 14px calc(104px + env(safe-area-inset-bottom,0px))}
-      #lbImage{max-width:92vw;max-height:60vh;max-height:calc(100dvh - 220px - env(safe-area-inset-bottom,0px))}
+      .lightbox{padding:70px 14px 104px}
+      #lbImage{max-width:92vw;max-height:60vh}
       .lb__nav{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));transform:none}
       .lb__nav--prev{left:calc(50% - 62px)}
       .lb__nav--next{right:calc(50% - 62px)}
@@ -1737,24 +1751,24 @@
     }
 
     @media (max-width:640px){
-      .hero__inner{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:18px}
+      .hero__inner{padding-top:104px;padding-bottom:18px}
       .hero__copy{padding-bottom:34px}
       .hero h1{font-size:clamp(3.05rem,13.4vw,5.2rem);line-height:.93}
       .hero__bottom{flex-direction:column;align-items:flex-start;gap:24px}
       .hero__lead{max-width:440px}
       .hero__actions{width:100%}
-      .hero__actions .btn{padding-inline:12px;gap:8px}
-      .hero__actions .contact-prefix{display:none}
+      .hero__actions .btn{flex:1 1 100%}
       .hero__foot-mid{display:none}
       .hero__foot{gap:16px;padding-top:16px;font-size:8.8px;letter-spacing:.16em}
       .logo__name{font-size:1.42rem}
       .ribbon__track{padding:12px 0}
-      .menu{padding-top:calc(100px + env(safe-area-inset-top,0px))}
+      .menu{padding-top:100px}
       .faq__q{gap:16px}
       .faq__icon{width:32px;height:32px}
     }
 
     @media (max-width:520px){
+      .hero__actions .btn,
       .price-card__actions .btn,
       .works__foot-actions .btn,
       .cta__actions .btn,
@@ -1771,7 +1785,8 @@
       .logo__sub{font-size:7.2px;letter-spacing:.2em}
       .stamp{width:92px}
       .footer__link span{display:none}
-      .lightbox{padding:64px 12px calc(96px + env(safe-area-inset-bottom,0px))}
+      .lightbox{padding:64px 12px 96px}
+      .mobile-bar__btn{font-size:8.4px;letter-spacing:.08em;gap:5px;padding:8px 4px;min-height:52px}
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -1799,9 +1814,7 @@
       <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2c5.1 0 9 3.3 9 7.7 0 4.4-3.9 7.7-9 7.7-.9 0-1.8-.1-2.6-.3l-4.9 2 .9-3.8C3.8 15.1 3 13.2 3 10.9 3 6.5 6.9 3.2 12 3.2z"/>
       <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8.1 13.3V9.2L12 12l3.9-2.8v4.1"/>
     </symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24">
-      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.79a2 2 0 0 1-.45 2.11L8.09 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.83.57 2.79.69A2 2 0 0 1 22 16.92z"/>
-    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M21.5 16.6v2.6a1.9 1.9 0 0 1-2.07 1.9 18.9 18.9 0 0 1-8.24-2.93 18.6 18.6 0 0 1-5.73-5.73A18.9 18.9 0 0 1 2.53 4.1 1.9 1.9 0 0 1 4.42 2h2.6a1.9 1.9 0 0 1 1.9 1.63c.12.9.34 1.78.66 2.62a1.9 1.9 0 0 1-.43 2l-1.1 1.1a15.2 15.2 0 0 0 5.7 5.7l1.1-1.1a1.9 1.9 0 0 1 2-.43c.84.32 1.72.54 2.62.66a1.9 1.9 0 0 1 1.63 1.92z"/></symbol>
     <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
     <symbol id="i-arrow-d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
     <symbol id="i-arrow-u" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-15M6 10.5l6-6 6 6"/></symbol>
@@ -1832,17 +1845,17 @@
       </nav>
 
       <div class="head__actions">
-        <a class="head__soc" href="#contacts" data-contact="telegram" aria-label="Написать в Telegram">
+        <a class="head__phone" href="tel:+79517217011" data-contact="phone" aria-label="Позвонить фотографу: +7 951 721-70-11">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+          Позвонить
+        </a>
+        <a class="head__soc" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram" aria-label="Написать в Telegram">
           <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
           Telegram
         </a>
-        <a class="head__soc" href="#contacts" data-contact="max" aria-label="Написать в MAX">
+        <a class="head__soc" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max" aria-label="Написать в MAX">
           <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
           MAX
-        </a>
-        <a class="head__soc" href="#contacts" data-contact="phone" aria-label="Позвонить фотографу">
-          <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
-          Позвонить
         </a>
       </div>
 
@@ -1865,15 +1878,15 @@
     <div class="menu__foot">
       <p class="menu__note">Фотограф Невзначевский · Старая Русса<br>Съёмки в городе и Новгородской области</p>
       <div class="menu__actions">
-        <a class="btn btn--cream" href="#contacts" data-contact="telegram">
+        <a class="btn btn--cream" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
           <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
           Написать в Telegram
         </a>
-        <a class="btn btn--terra" href="#contacts" data-contact="max">
+        <a class="btn btn--terra" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
           <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
           Написать в MAX
         </a>
-        <a class="btn btn--ghost" href="#contacts" data-contact="phone">
+        <a class="btn btn--ghost" href="tel:+79517217011" data-contact="phone">
           <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
           Позвонить
         </a>
@@ -1899,15 +1912,15 @@
           <div class="hero__bottom hero-in" style="--delay:.38s">
             <p class="hero__lead">Живые истории, честные эмоции и кадры, в которые хочется возвращаться. Снимаю в Старой Руссе и по Новгородской области.</p>
             <div class="hero__actions">
-              <a class="btn btn--cream" href="#contacts" data-contact="telegram" aria-label="Написать в Telegram">
+              <a class="btn btn--cream" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
                 <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
-                <span><span class="contact-prefix">Написать в </span>Telegram</span>
+                Написать в Telegram
               </a>
-              <a class="btn btn--ghost" href="#contacts" data-contact="max" aria-label="Написать в MAX">
+              <a class="btn btn--ghost" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
                 <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
-                <span><span class="contact-prefix">Написать в </span>MAX</span>
+                Написать в MAX
               </a>
-              <a class="btn btn--ghost" href="#contacts" data-contact="phone">
+              <a class="btn btn--ghost" href="tel:+79517217011" data-contact="phone">
                 <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
                 Позвонить
               </a>
@@ -2156,15 +2169,15 @@
         <div class="works__foot reveal">
           <p>Уже представили себя в кадре? <em>Давайте сделаем.</em></p>
           <div class="works__foot-actions">
-            <a class="btn btn--cream" href="#contacts" data-contact="telegram">
+            <a class="btn btn--cream" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
               <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
               Обсудить съёмку
             </a>
-            <a class="btn btn--ghost" href="#contacts" data-contact="max">
+            <a class="btn btn--ghost" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
               <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
               Написать в MAX
             </a>
-            <a class="btn btn--ghost" href="#contacts" data-contact="phone">
+            <a class="btn btn--ghost" href="tel:+79517217011" data-contact="phone">
               <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
               Позвонить
             </a>
@@ -2197,15 +2210,15 @@
             <span class="price-note">за фотосессию · Старая Русса и Новгородская область</span>
 
             <div class="price-card__actions">
-              <a class="btn btn--cream" href="#contacts" data-contact="telegram">
+              <a class="btn btn--cream" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
                 <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
                 Записаться в Telegram
               </a>
-              <a class="btn btn--ghost" href="#contacts" data-contact="max">
+              <a class="btn btn--ghost" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
                 <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
                 Написать в MAX
               </a>
-              <a class="btn btn--ghost" href="#contacts" data-contact="phone">
+              <a class="btn btn--ghost" href="tel:+79517217011" data-contact="phone">
                 <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
                 Позвонить
               </a>
@@ -2267,7 +2280,7 @@
           <li class="step reveal">
             <span class="step__no">01</span>
             <h3>Знакомство</h3>
-            <p>Пишете в MAX или Telegram либо звоните. Обсуждаем идею, дату, место и ваши пожелания.</p>
+            <p>Пишете в удобный мессенджер: MAX или Telegram. Обсуждаем идею, дату, место и ваши пожелания.</p>
           </li>
           <li class="step reveal" style="--delay:.08s">
             <span class="step__no">02</span>
@@ -2310,15 +2323,15 @@
           <h2 class="display">Спросить<br><em>не стыдно.</em></h2>
           <p>Собрал то, о чём спрашивают чаще всего. Если вашего вопроса здесь нет — напишите в мессенджер, отвечу лично.</p>
           <div class="faq__mini">
-            <a class="btn btn--ink btn--sm" href="#contacts" data-contact="telegram">
+            <a class="btn btn--ink btn--sm" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
               <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
               Telegram
             </a>
-            <a class="btn btn--line btn--sm" href="#contacts" data-contact="max">
+            <a class="btn btn--line btn--sm" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
               <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
               MAX
             </a>
-            <a class="btn btn--line btn--sm" href="#contacts" data-contact="phone">
+            <a class="btn btn--line btn--sm" href="tel:+79517217011" data-contact="phone">
               <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
               Позвонить
             </a>
@@ -2335,7 +2348,7 @@
             </h3>
             <div class="faq__panel" id="faq-p1" role="region" aria-labelledby="faq-q1" aria-hidden="false">
               <div class="faq__panel-inner">
-                <p>Напишите мне в MAX или Telegram либо позвоните. Обсудим идею, дату и место, после чего я закреплю за вами выбранное время. Детали согласуем удобным для вас способом.</p>
+                <p>Напишите мне в MAX или Telegram. Обсудим идею, дату и место, после чего я закреплю за вами выбранное время. Все детали спокойно обсудим в переписке.</p>
               </div>
             </div>
           </div>
@@ -2421,17 +2434,17 @@
       <div class="wrap cta__in reveal">
         <span class="kicker">Начнём?</span>
         <h2>У вас уже есть история.<br>Осталось её <em>снять</em>.</h2>
-        <p>Напишите в удобный мессенджер или позвоните. Расскажите, какой момент хочется сохранить, а я предложу формат, время и место.</p>
+        <p>Напишите в удобный мессенджер — расскажите, какой момент хочется сохранить. Я предложу формат, время и место.</p>
         <div class="cta__actions">
-          <a class="btn btn--cream" href="#contacts" data-contact="telegram">
+          <a class="btn btn--cream" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
             <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
             Написать в Telegram
           </a>
-          <a class="btn btn--terra" href="#contacts" data-contact="max">
+          <a class="btn btn--terra" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
             <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
             Написать в MAX
           </a>
-          <a class="btn btn--ghost" href="#contacts" data-contact="phone">
+          <a class="btn btn--ghost" href="tel:+79517217011" data-contact="phone">
             <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
             Позвонить
           </a>
@@ -2461,21 +2474,21 @@
       </nav>
 
       <div class="footer__cont">
-        <span class="kicker">Связаться</span>
-        <a class="footer__link" href="#contacts" data-contact="telegram">
+        <span class="kicker">Написать</span>
+        <a class="footer__link" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
           <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
           Telegram
-          <span>открыть чат</span>
+          <span>@Taponimix</span>
         </a>
-        <a class="footer__link" href="#contacts" data-contact="max">
+        <a class="footer__link" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
           <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
           MAX
           <span>написать</span>
         </a>
-        <a class="footer__link" href="#contacts" data-contact="phone">
+        <a class="footer__link" href="tel:+79517217011" data-contact="phone">
           <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
-          <b class="footer__phone" data-phone-display>Позвонить</b>
-          <span>по телефону</span>
+          Позвонить
+          <span data-phone-label>+7 (951) 721-70-11</span>
         </a>
       </div>
     </div>
@@ -2495,35 +2508,35 @@
   </footer>
 
   <!-- Плавающие кнопки связи -->
-  <nav class="dock" id="dock" aria-label="Быстрая связь" aria-hidden="true" inert>
-    <a class="dock__btn" href="#contacts" data-contact="telegram" aria-label="Написать в Telegram">
+  <nav class="dock" id="dock" aria-label="Быстрая связь">
+    <a class="dock__btn" href="tel:+79517217011" data-contact="phone" aria-label="Позвонить фотографу: +7 951 721-70-11">
+      <span class="dock__label">+7 (951) 721-70-11</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+    </a>
+    <a class="dock__btn" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram" aria-label="Написать в Telegram">
       <span class="dock__label">Telegram</span>
       <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
     </a>
-    <a class="dock__btn dock__btn--max" href="#contacts" data-contact="max" aria-label="Написать в MAX">
+    <a class="dock__btn dock__btn--max" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max" aria-label="Написать в MAX">
       <span class="dock__label">MAX</span>
       <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
     </a>
-    <a class="dock__btn dock__btn--phone" href="#contacts" data-contact="phone" aria-label="Позвонить фотографу">
-      <span class="dock__label">Позвонить</span>
-      <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
-    </a>
   </nav>
 
-  <nav class="mobile-bar" id="mobileBar" aria-label="Связаться с фотографом" aria-hidden="true" inert>
-    <a class="mobile-bar__tg" href="#contacts" data-contact="telegram" aria-label="Написать в Telegram">
+  <div class="mobile-bar" id="mobileBar" role="group" aria-label="Быстрая связь">
+    <a class="mobile-bar__btn mobile-bar__tg" href="https://t.me/Taponimix" target="_blank" rel="noopener noreferrer" data-contact="telegram">
       <svg class="ico" aria-hidden="true"><use href="#i-tg"></use></svg>
       Telegram
     </a>
-    <a class="mobile-bar__max" href="#contacts" data-contact="max" aria-label="Написать в MAX">
+    <a class="mobile-bar__btn mobile-bar__max" href="https://web.max.ru/21616666" target="_blank" rel="noopener noreferrer" data-contact="max">
       <svg class="ico" aria-hidden="true"><use href="#i-max"></use></svg>
       MAX
     </a>
-    <a class="mobile-bar__phone" href="#contacts" data-contact="phone" aria-label="Позвонить фотографу">
+    <a class="mobile-bar__btn mobile-bar__phone" href="tel:+79517217011" data-contact="phone">
       <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
       Позвонить
     </a>
-  </nav>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2559,8 +2572,78 @@
     (() => {
       "use strict";
 
+      /* ============================================================
+         НАСТРОЙКА СВЯЗИ — ТРИ ССЫЛКИ, КОТОРЫЕ МОЖНО МЕНЯТЬ
+         ============================================================
+         Все контакты уже заполнены. При необходимости меняйте
+         только строки внутри CONTACTS — кнопки по всему сайту
+         (шапка, меню, блоки, подвал, плавающие панели) обновятся сами.
+
+         telegram — ссылка на Telegram, "@ник" или просто ник;
+         max      — ссылка на профиль/чат в MAX (max.ru или web.max.ru);
+         phone    — телефон в любом формате: "+7 951 721-70-11",
+                    "89517217011" или "9517217011".
+         ============================================================ */
+      const CONTACTS = {
+        telegram: "https://t.me/Taponimix",
+        max: "https://web.max.ru/21616666",
+        phone: "+79517217011"
+      };
+
+      /* ---------- Подготовка ссылок (ниже менять ничего не нужно) ---------- */
+      const TELEGRAM_URL = normalizeTelegram(CONTACTS.telegram);
+      const MAX_URL = toExternalUrl(CONTACTS.max);
+      const MAX_IS_PLACEHOLDER = isMaxPlaceholder(CONTACTS.max);
+      const PHONE_DIGITS = normalizePhoneDigits(CONTACTS.phone);
+      const PHONE_IS_PLACEHOLDER = !/^\d{11}$/.test(PHONE_DIGITS) || /[Xx]/.test(String(CONTACTS.phone));
+      const PHONE_DISPLAY = formatPhoneDigits(PHONE_DIGITS);
+      const PHONE_HREF = "tel:+" + PHONE_DIGITS;
       const REDUCED_MOTION = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-      const MOBILE_BREAKPOINT = 1180;
+      const MOBILE_BREAKPOINT = 960;
+
+      function toExternalUrl(value) {
+        const v = String(value || "").trim();
+        if (!v) return "";
+        if (/^(https?:)?\/\//i.test(v)) return v.replace(/^\/\//, "https://");
+        return "https://" + v.replace(/^\/+/, "");
+      }
+
+      function normalizeTelegram(value) {
+        const v = String(value || "").trim();
+        if (!v) return "";
+        if (v.charAt(0) === "@") return "https://t.me/" + v.slice(1);
+        if (/^(https?:)?\/\//i.test(v)) return v.replace(/^\/\//, "https://");
+        if (/^(t\.me|telegram\.me)\//i.test(v)) return "https://" + v;
+        if (/^[A-Za-z0-9_]{4,}$/.test(v)) return "https://t.me/" + v;
+        return v;
+      }
+
+      function isMaxPlaceholder(value) {
+        const v = String(value || "").trim();
+        if (!v || /REPLACE|ЗАМЕНИТЕ/i.test(v)) return true;
+        try {
+          const url = new URL(/^[a-z]+:\/\//i.test(v) ? v : "https://" + v.replace(/^\/+/, ""));
+          const host = url.hostname.toLowerCase();
+          // Подходят и max.ru, и web.max.ru (ссылка на веб-версию чата).
+          const validHost = host === "max.ru" || host.slice(-7) === ".max.ru";
+          return !validHost || url.pathname.replace(/\/+$/, "").length < 2;
+        } catch (error) {
+          return true;
+        }
+      }
+
+      function normalizePhoneDigits(value) {
+        let d = String(value || "").replace(/\D/g, "");
+        if (d.length === 10) d = "7" + d;
+        if (d.length === 11 && d.charAt(0) === "8") d = "7" + d.slice(1);
+        return d;
+      }
+
+      function formatPhoneDigits(digits) {
+        if (!/^\d{11}$/.test(digits)) return "";
+        return "+" + digits.charAt(0) + " (" + digits.slice(1, 4) + ") " +
+          digits.slice(4, 7) + "-" + digits.slice(7, 9) + "-" + digits.slice(9);
+      }
 
       /* ---------- Ссылки на элементы ---------- */
       const htmlEl = document.documentElement;
@@ -2598,8 +2681,6 @@
       let lastTrigger = null;
       let toastTimer = null;
       let scrollTicking = false;
-      let scrollLocked = false;
-      let lockedScrollY = 0;
       let touchStartX = null;
       let touchStartY = null;
 
@@ -2613,24 +2694,7 @@
       }
 
       function syncLock() {
-        const shouldLock = menuOpen || lbOpen;
-        if (shouldLock === scrollLocked) return;
-
-        // Fixed positioning keeps the page still under overlays on mobile Safari.
-        if (shouldLock) {
-          lockedScrollY = window.scrollY || 0;
-          htmlEl.style.setProperty("--scroll-top", -lockedScrollY + "px");
-        }
-        scrollLocked = shouldLock;
-        htmlEl.classList.toggle("is-locked", shouldLock);
-
-        if (!shouldLock) {
-          const previousBehavior = htmlEl.style.scrollBehavior;
-          htmlEl.style.scrollBehavior = "auto";
-          window.scrollTo(0, lockedScrollY);
-          htmlEl.style.scrollBehavior = previousBehavior;
-          htmlEl.style.removeProperty("--scroll-top");
-        }
+        htmlEl.classList.toggle("is-locked", menuOpen || lbOpen);
       }
 
       function syncOverlayState() {
@@ -2638,6 +2702,8 @@
         const anyOverlay = menuOpen || lbOpen;
         if (mainEl) mainEl.inert = anyOverlay;
         if (footerEl) footerEl.inert = anyOverlay;
+        if (dock) dock.inert = anyOverlay;
+        if (mobileBar) mobileBar.inert = anyOverlay;
         if (head) head.inert = lbOpen;
         if (menu) {
           menu.inert = !menuOpen;
@@ -2648,16 +2714,11 @@
 
       function updateScrollUI() {
         scrollTicking = false;
-        const y = scrollLocked ? lockedScrollY : (window.scrollY || 0);
+        const y = window.scrollY || window.pageYOffset || 0;
         if (head) head.classList.toggle("is-scrolled", y > 40);
         const showFloating = y > window.innerHeight * 0.72 && !menuOpen && !lbOpen;
-        const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
-        [[dock, showFloating && !isMobile], [mobileBar, showFloating && isMobile]].forEach(([panel, visible]) => {
-          if (!panel) return;
-          panel.classList.toggle("is-visible", visible);
-          panel.inert = !visible;
-          panel.setAttribute("aria-hidden", String(!visible));
-        });
+        if (dock) dock.classList.toggle("is-visible", showFloating);
+        if (mobileBar) mobileBar.classList.toggle("is-visible", showFloating);
       }
 
       function requestScrollUI() {
@@ -2685,22 +2746,6 @@
           }
         } else if (returnFocus) {
           burger.focus({ preventScroll: true });
-        }
-      }
-
-      function trapFocus(event, focusables) {
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (!focusables.includes(document.activeElement)) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
-        } else if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus({ preventScroll: true });
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
         }
       }
 
@@ -2817,87 +2862,71 @@
         }
       }
 
-      /* ---------- Контакты ---------- */
-      function messengerUrl(value, kind) {
-        let input = String(value || "").trim();
-        if (!input || /REPLACE_WITH_/i.test(input)) return "";
-        if (kind === "telegram" && /^@?[a-z][a-z0-9_]{3,31}$/i.test(input)) {
-          input = "https://t.me/" + input.replace(/^@/, "");
-        }
-        if (/^(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog|max\.ru)\//i.test(input)) {
-          input = "https://" + input;
-        }
-
-        try {
-          const url = new URL(input);
-          const allowedHosts = kind === "telegram" ? ["t.me", "telegram.me", "telegram.dog"] : ["max.ru"];
-          const host = url.hostname.replace(/^www\./, "");
-          if (!allowedHosts.includes(host) || !["https:", "http:"].includes(url.protocol)) return "";
-          if (url.username || url.password || url.port || !url.pathname.replace(/\//g, "")) return "";
-          if (kind === "max" && /^\/u\/?$/.test(url.pathname)) return "";
-          url.protocol = "https:";
-          url.hostname = host;
-          return url.href;
-        } catch {
-          return "";
-        }
-      }
-
-      function telephoneUrl(value) {
-        let number = String(value || "").trim().replace(/^tel:/i, "").replace(/[\s().\-\u2010-\u2015]/g, "");
-        if (!/^\+?\d+$/.test(number)) return "";
-        if (!number.startsWith("+")) {
-          if (/^[78]\d{10}$/.test(number)) number = "+7" + number.slice(1);
-          else if (/^\d{10}$/.test(number)) number = "+7" + number;
-          else return "";
-        }
-        return /^\+[1-9]\d{6,14}$/.test(number) ? "tel:" + number : "";
-      }
-
+      /* ---------- Контакты: Telegram, MAX и звонок ---------- */
       function initContacts() {
-        const contacts = {
-          telegram: messengerUrl(TELEGRAM_URL, "telegram"),
-          max: messengerUrl(MAX_URL, "max"),
-          phone: telephoneUrl(PHONE_NUMBER)
-        };
-        const notices = {
-          telegram: "Ссылка на Telegram пока не настроена.",
-          max: "Ссылка на MAX пока не настроена.",
-          phone: "Номер телефона пока не указан."
-        };
-        const phoneDisplay = contacts.phone.replace(/^tel:/, "").replace(/^(\+7)(\d{3})(\d{3})(\d{2})(\d{2})$/, "$1 ($2) $3-$4-$5");
         const contactLinks = Array.from(document.querySelectorAll("[data-contact]"));
+
+        function makeExternal(link, url) {
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+
+        function makePending(link, message) {
+          link.href = "#";
+          link.removeAttribute("target");
+          link.removeAttribute("rel");
+          link.setAttribute("role", "button");
+          link.setAttribute("aria-disabled", "true");
+          link.classList.add("is-pending");
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showToast(message);
+          });
+        }
+
         contactLinks.forEach((link) => {
           const kind = link.dataset.contact;
-          const url = contacts[kind];
-          const isPhone = kind === "phone";
-          link.href = url || "#contacts";
-          link.dataset.contactReady = String(Boolean(url));
-          link.title = url ? (isPhone ? "Позвонить: " + phoneDisplay : "Открыть " + (kind === "telegram" ? "Telegram" : "MAX") + " в новой вкладке или приложении") : notices[kind];
 
-          if (url && !isPhone) {
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-          } else {
+          if (kind === "telegram") {
+            if (TELEGRAM_URL) makeExternal(link, TELEGRAM_URL);
+            else makePending(link, "Telegram пока не указан — скоро добавим ссылку");
+            return;
+          }
+
+          if (kind === "max") {
+            if (!MAX_IS_PLACEHOLDER) {
+              makeExternal(link, MAX_URL);
+              return;
+            }
+            // Ссылка MAX ещё не заменена: ведём в Telegram и честно предупреждаем.
+            if (TELEGRAM_URL) {
+              makeExternal(link, TELEGRAM_URL);
+              link.addEventListener("click", () => {
+                showToast("Ссылка на MAX ещё не добавлена — открываю Telegram");
+              });
+            } else {
+              makePending(link, "Ссылка на MAX пока не указана");
+            }
+            return;
+          }
+
+          if (kind === "phone") {
+            if (PHONE_IS_PLACEHOLDER) {
+              makePending(link, "Телефон пока не указан — напишите в Telegram или MAX");
+              return;
+            }
+            // На смартфоне откроется набор номера, на компьютере — приложение для звонков.
+            link.href = PHONE_HREF;
             link.removeAttribute("target");
             link.removeAttribute("rel");
-          }
-
-          if (url) {
-            link.removeAttribute("aria-disabled");
-            if (isPhone) link.setAttribute("aria-label", "Позвонить фотографу: " + phoneDisplay);
-          } else {
-            link.setAttribute("aria-disabled", "true");
-            const notifyMissingContact = (event) => {
-              event.preventDefault();
-              showToast(notices[kind]);
-            };
-            link.addEventListener("click", notifyMissingContact);
-            link.addEventListener("auxclick", notifyMissingContact);
+            return;
           }
         });
-        document.querySelectorAll("[data-phone-display]").forEach((label) => {
-          label.textContent = phoneDisplay || "Позвонить";
+
+        // Подписи с номером (например, в подвале): подставятся автоматически.
+        document.querySelectorAll("[data-phone-label]").forEach((label) => {
+          label.textContent = PHONE_IS_PLACEHOLDER ? "номер уточняется" : PHONE_DISPLAY;
         });
       }
 
@@ -2976,7 +3005,7 @@
         });
         menu.querySelectorAll("a").forEach((link) => {
           link.addEventListener("click", (event) => {
-            if (!menuOpen || event.defaultPrevented) return;
+            if (!menuOpen) return;
             const href = link.getAttribute("href") || "";
 
             if (href.charAt(0) === "#") {
@@ -2985,9 +3014,6 @@
               setMenu(false, false);
               if (target) {
                 window.requestAnimationFrame(() => {
-                  target.setAttribute("tabindex", "-1");
-                  target.focus({ preventScroll: true });
-                  target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
                   target.scrollIntoView({
                     behavior: REDUCED_MOTION ? "auto" : "smooth",
                     block: "start"
@@ -2997,8 +3023,9 @@
               return;
             }
 
-            // Native link handling preserves mobile app and dialer handoff.
-            window.setTimeout(() => setMenu(false, true), 0);
+            // Внешняя ссылка (MAX или Telegram): даём браузеру открыть её,
+            // а меню закрываем следом.
+            window.setTimeout(() => setMenu(false, false), 0);
           });
         });
       }
@@ -3079,12 +3106,6 @@
           }
         }
 
-        if (menuOpen && event.key === "Tab") {
-          const focusables = Array.from(document.querySelectorAll(".head a, .head button, .menu a")).filter((element) => element.getClientRects().length > 0);
-          trapFocus(event, focusables);
-          return;
-        }
-
         if (!lbOpen) return;
 
         if (event.key === "ArrowLeft") {
@@ -3098,7 +3119,21 @@
           return;
         }
         if (event.key === "Tab") {
-          trapFocus(event, [lbClose, lbPrev, lbNext]);
+          const focusables = [lbClose, lbPrev, lbNext];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (!focusables.includes(document.activeElement)) {
+            event.preventDefault();
+            first.focus({ preventScroll: true });
+            return;
+          }
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus({ preventScroll: true });
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus({ preventScroll: true });
+          }
         }
       });
 
